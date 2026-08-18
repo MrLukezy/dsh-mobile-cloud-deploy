@@ -2,7 +2,7 @@
 
 安卓安装包不在这里。下载和分流见 [apk.md](apk.md)。
 
-识图相关步骤只在 intake 的 `VISION=是` 时做。用户不要识图：不要装 `dsh-vision-tools`，也不要改它的 `client.bundle.js`。回形针收紧（`dsh-mobile-files` ≥ 0.1.3）始终要做。
+识图相关步骤只在 intake 的 `VISION=是` 时做。用户不要识图：不要装 `dsh-vision-tools`，也不要改它的 `client.bundle.js`。回形针收紧（`dsh-mobile-files` ≥ 0.1.4）始终要做。
 
 ## 问题是怎么来的
 
@@ -37,7 +37,9 @@
 
 官方 `.tools { gap: 16px }`，竖屏插件用更高优先级打成 **8px**，还会把右侧模型名设成 `flex: 1`，在手机上盖住最右边的识图图标。
 
-`dsh-mobile-files`（≥ 0.1.3）必须用**同等或更高**选择器把工具行 gap 打到 **0**，左侧工具簇 `flex: 0 0 auto`，两个图标 22×22 且 `z-index: 5`，右侧 trailing `overflow: hidden`。单靠 `gap: 2px` 会被竖屏插件盖回去。选择器不要用 `[class$="_tools"]` 当唯一条件（多 class 时匹配失败），用 `[class*="_tools"]`，并用脚本 `setProperty(..., "important")`。
+`dsh-mobile-files`（≥ **0.1.4**）必须用**同等或更高**选择器把工具行 gap 打到 **0**，左侧工具簇 `flex: 0 0 auto`，两个图标 22×22 且 `z-index: 5`。单靠 `gap: 2px` 会被竖屏插件盖回去。选择器不要用 `[class$="_tools"]` 当唯一条件（多 class 时匹配失败），用 `[class*="_tools"]`，并用脚本 `setProperty(..., "important")`。
+
+**不要**给右侧 `[class$="_trailing"]` 加 `overflow: hidden`。0.1.3 为了防模型名盖住识图加过，结果模型选择小弹板被裁掉弹不出来。右侧用 `overflow: visible`；图标靠自身 22px + `z-index: 5` 保证能点。
 
 现网已验收：两个图标贴紧，识图能点中。新装若 clone 到旧版，把下面这段补进 `client.js` 注入的 style，并给两个图标的包裹节点 `setProperty("gap","0px","important")`。
 
@@ -47,13 +49,9 @@
   gap: 0 !important;
   flex: 0 0 auto !important;
   min-width: 0 !important;
-  position: relative;
-  z-index: 3;
 }
 [data-phase] [class*="_card"]:has(textarea) [class$="_trailing"] {
-  position: relative;
-  z-index: 1;
-  overflow: hidden !important;
+  overflow: visible !important;
 }
 [data-dsh-mobile-files="attach"],
 [data-dsh-vision-btn] {

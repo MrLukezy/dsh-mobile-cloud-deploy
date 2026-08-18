@@ -205,7 +205,7 @@ dsh plugin --profile web add dsh-harness-zh-cn
 
 网关和上传用家目录 clone + add，现网同款，方便以后 scp 热修。
 
-`dsh-mobile-files` 必须是 **≥ 0.1.3**（输入栏图标贴紧、识图可点）。装完按 [references/composer-and-apk.md](references/composer-and-apk.md) 核对：工具行 `gap: 0`，回形针/识图 22×22、`z-index: 5`。GitHub 上若还是旧版，把参考文档里的 CSS/脚本补进 `client.js`。
+`dsh-mobile-files` 必须是 **≥ 0.1.4**（输入栏图标贴紧、识图可点，且不能裁掉模型选择弹板）。装完按 [references/composer-and-apk.md](references/composer-and-apk.md) 核对：工具行 `gap: 0`，回形针/识图 22×22、`z-index: 5`，右侧 trailing **不要** `overflow: hidden`。GitHub 上若还是旧版，把参考文档里的 CSS/脚本补进 `client.js`。
 
 ### 8. 仅当 VISION=是
 
@@ -214,7 +214,7 @@ dsh plugin --profile web add github:moon09300731/dsh-vision-tools
 # 用户要免费视觉后端且给了对应 Key 再装 dsh-free-vision
 ```
 
-写入识图 Key（环境变量或插件设置）。按 [references/composer-and-apk.md](references/composer-and-apk.md) 把「📷 识图」收成 22×22 纯图标，并确认和回形针 **贴紧且都能点**（竖屏插件的 8px gap / 右侧模型名会盖住识图，必须用 mobile-files ≥ 0.1.3 压回去）。
+写入识图 Key（环境变量或插件设置）。按 [references/composer-and-apk.md](references/composer-and-apk.md) 把「📷 识图」收成 22×22 纯图标，并确认和回形针 **贴紧且都能点**（竖屏插件的 8px gap / 右侧模型名会盖住识图，必须用 mobile-files ≥ 0.1.4 压回去）。
 
 VISION=否：跳过本节；若机器上已有这些包，按 intake 卸载。
 

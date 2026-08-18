@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 云端网关 | `github:MrLukezy/dsh-cloud-gateway` | `link:/home/ubuntu/dsh-cloud-gateway` | 登录墙、反代、文档拖放到 `~/.dsh/uploads/`，对话框插入 `@token` |
 | 竖屏导航 | `github:mexiaosqwq/dsh-web-mobile` | npm 名 `@dsh-external/dsh-mobile-nav` | 窄屏抽屉、会话全宽 |
-| 手机上传 | `github:MrLukezy/dsh-mobile-files`（**≥ 0.1.3**） | `link:/home/ubuntu/dsh-mobile-files` | 回形针上传；并收紧输入栏图标间距、避免识图被盖住 |
+| 手机上传 | `github:MrLukezy/dsh-mobile-files`（**≥ 0.1.4**） | `link:/home/ubuntu/dsh-mobile-files` | 回形针上传；并收紧输入栏图标间距、避免识图被盖住 |
 | 汉化 | `dsh-harness-zh-cn` | `^0.1.2` | 界面中文（`ZH=否` 时跳过） |
 
 对话能力来自官方 base + DeepSeek Key，不靠下面这些可选包。

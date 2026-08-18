@@ -80,7 +80,9 @@ location /query-balance { include snippets/dsh-proxy.conf; }
 
 竖屏插件 `dsh-web-mobile` 用更高优先级把工具行打成 `gap: 8px`，并把右侧模型名设成 `flex: 1`，在手机上会盖住最右边的识图图标。官方默认还是 `gap: 16px`。
 
-不要只写 `gap: 2px`，会被竖屏插件盖回去。必须用 `dsh-mobile-files` ≥ 0.1.3：工具行 `gap: 0`、左侧簇 `flex: 0 0 auto`、两个图标 22×22 且 `z-index: 5`、右侧 trailing `overflow: hidden`。选择器用 `[class*="_tools"]`，再用 `setProperty(..., "important")`。改完强制刷新。
+不要只写 `gap: 2px`，会被竖屏插件盖回去。必须用 `dsh-mobile-files` ≥ **0.1.4**：工具行 `gap: 0`、左侧簇 `flex: 0 0 auto`、两个图标 22×22 且 `z-index: 5`。选择器用 `[class*="_tools"]`，再用 `setProperty(..., "important")`。改完强制刷新。
+
+**不要**给右侧 trailing 加 `overflow: hidden`，模型选择弹板会被裁掉。0.1.3 踩过这个坑。
 
 ## 识图插件升级会丢图标补丁
 
